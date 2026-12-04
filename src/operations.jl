@@ -364,8 +364,26 @@ function tensor_product(rings::Vector{FusionRing})::FusionRing
   return out
 end
 
+#changed 12/4 - added explicit zero argument method bc julia 
+#cannot infer which package can handle tensor_product() when no args are supplied
 #changed: Preserve the FusionRing element type for empty varargs calls so
 # tensor_product() reaches the vector method's empty-product case.
+function tensor_product(rings::Vector{FusionRing})::FusionRing
+  # empty product is unit by default
+  isempty(rings) && return from_anyonwiki_code([1, 1, 0, 1])
+  length(rings) == 1 && return rings[1]
+
+  out = rings[1]
+  for R in rings[2:end]
+    out = tensor_product(out, R)
+  end
+  return out
+end
+
+function tensor_product()::FusionRing
+  return tensor_product(FusionRing[])
+end
+
 function tensor_product(rings::FusionRing...)::FusionRing
   return tensor_product(FusionRing[rings...])
 end

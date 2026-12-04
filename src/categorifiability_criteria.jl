@@ -311,7 +311,12 @@ pivotal categorification.
 function pdc_criterion(
   fr::FusionRing; force_compute::Bool = false
 )::Bool
-  return first(pdc_criterion_explanation)
+  return first(
+  pdc_criterion_explanation(
+    fr;
+    force_compute = force_compute,
+  ),
+)
 end
 
 function pdc_criterion_explanation(

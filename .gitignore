@@ -32,3 +32,7 @@ Manifest*.toml
 # Personal settings of an editor should not be stored
 .vscode
 .editorconfig
+
+#test file outputs
+full-test-output.txt
+test-level2.log

@@ -454,15 +454,22 @@ function afromjs(js)
 end
 
 export import_ring
-
+#changes: overloads safet convert dict produced by ring_to_dict into existing representation of data
 function import_ring(filename::String; skip_check = false)
   return import_ring(JSON.parsefile(filename); skip_check = skip_check)
 end
 
-function import_ring(js::JSON.Object{String, Any}; skip_check = false)
+function import_ring(
+  js::AbstractDict{String,<:Any};
+  skip_check = false,
+)
+  parsed = JSON.parse(JSON.json(js))
+  return import_ring(parsed; skip_check = skip_check)
+end
+
+function import_ring(js::JSON.Object{String,Any}; skip_check = false)
   mt = mtfromjs(js)
   rk = size(mt, 1)
-
   return fusion_ring(
     mt;
     uuid                        = uuidfromjs(js),

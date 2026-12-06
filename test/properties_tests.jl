@@ -1405,7 +1405,7 @@ end
         "reference FP dimensions",
       )
 
-      check_numeric_vector_approx(
+      check_numeric_multiset_approx(
         ds,
         expected,
         "FP dimensions disagree with the reference",

@@ -549,6 +549,35 @@ function check_numeric_vector_approx(
   return check_approx(actual_vec, expected_vec, msg; atol = atol, rtol = rtol)
 end
 
+
+#changed: fixed - prev numer. vals occur on both sides , only ordering differs 
+# prop
+function check_numeric_multiset_approx(
+  actual,
+  expected_json,
+  msg::AbstractString;
+  atol = 1e-8,
+  rtol = 1e-8,
+)
+  actual_vec = ComplexF64[ComplexF64(x) for x in actual]
+  expected_vec = ComplexF64[
+    ComplexF64(x) for x in numeric_vector_from_json(expected_json)
+  ]
+
+  ordering(z) = (real(z), imag(z))
+
+  sort!(actual_vec; by = ordering)
+  sort!(expected_vec; by = ordering)
+
+  return check_approx(
+    actual_vec,
+    expected_vec,
+    msg;
+    atol = atol,
+    rtol = rtol,
+  )
+end
+
 function check_numeric_approx(
   actual, expected_json, msg::AbstractString; atol = 1e-8, rtol = 1e-8
 )

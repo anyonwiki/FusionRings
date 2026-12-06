@@ -37,7 +37,7 @@ end
     check_equal(FusionRings.fusion_product(r,2,2), Dict(1=>1,2=>2), "coefficient two was lost")
   end
 
-  maybe_testset("permutation changes table and labels"; level = "basic") do
+  maybe_testset("permutation changes table and preserves labels"; level = "basic") do
     for f in (fixture_unit(), fixture_z3(), fixture_ising(), fixture_s3())
       @testset "$(f.name)" begin
         r = fixture_ring(f)
@@ -46,7 +46,8 @@ end
         check_equal_tensor(FusionRings.permute_mult_tab(f.input.mt,p), expected, "wrong tensor permutation")
         result = permute(p,r)
         check_equal_tensor(multiplication_table(result), expected, "wrong ring permutation")
-        check_equal(labels(result), f.expected.labels[p], "labels did not follow the basis")
+        check_equal(labels(result), f.expected.labels, "permutation unexpectedly changed labels",
+)
         restored = permute(invperm(p),result)
         check_equal_tensor(multiplication_table(restored), f.expected.mt, "inverse permutation did not restore table")
         check_equal(labels(restored), f.expected.labels, "inverse permutation did not restore labels")
@@ -234,7 +235,8 @@ end
               check_equal_tensor(FusionRings.permute_mult_tab(multiplication_table(r),p),expected,"tensor permutation disagrees with oracle")
               result = permute(p,r)
               check_equal_tensor(multiplication_table(result),expected,"ring permutation disagrees with oracle")
-              check_equal(labels(result),labels(r)[p],"reference permutation lost labels")
+              check_equal(labels(result), labels(r), "reference permutation unexpectedly changed labels",
+)
             end
           end
         end

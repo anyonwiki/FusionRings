@@ -1,0 +1,90 @@
+Precompiling packages...
+Info Given FusionRings was explicitly requested, output will be shown live [0K
+[0K┌ Warning: /usr/bin/wslview not found, to use native viewers for
+[0K│          visualization on Windows (with WSL) please install wslview
+[0K│          and run `Polymake.configure_wslview()` afterwards.
+[0K└ @ Polymake ~/.julia/packages/Polymake/oOZ7J/src/visual.jl:154
+[0KWARNING: Method definition tensor_product(Array{FusionRings.FusionRing, 1}) in module FusionRings at /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/src/operations.jl:355 overwritten at /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/src/operations.jl:371.
+[0KERROR: Method overwriting is not permitted during Module precompilation. Use `__precompile__(false)` to opt-out of precompilation.
+  50685.8 ms  ? FusionRings
+┌ Warning: /usr/bin/wslview not found, to use native viewers for
+│          visualization on Windows (with WSL) please install wslview
+│          and run `Polymake.configure_wslview()` afterwards.
+└ @ Polymake ~/.julia/packages/Polymake/oOZ7J/src/visual.jl:154
+WARNING: Method definition tensor_product(Array{FusionRings.FusionRing, 1}) in module FusionRings at /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/src/operations.jl:355 overwritten at /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/src/operations.jl:371.
+ERROR: Method overwriting is not permitted during Module precompilation. Use `__precompile__(false)` to opt-out of precompilation.
+┌ Warning: /usr/bin/wslview not found, to use native viewers for
+│          visualization on Windows (with WSL) please install wslview
+│          and run `Polymake.configure_wslview()` afterwards.
+└ @ Polymake ~/.julia/packages/Polymake/oOZ7J/src/visual.jl:154
+Importing fusion rings   0%|       |  ETA: 0:12:42[KImporting fusion rings 100%|███████| Time: 0:00:03[K
+┌ Info: FusionRings test selection
+│   group = "all"
+└   level = "reference"
+┌ Info: Skipping empty test file
+└   file = "subring_tests.jl"
+┌ Info: Skipping empty test file
+└   file = "automorphism_tests.jl"
+┌ Info: Skipping empty test file
+└   file = "numeric_tests.jl"
+3. reference / Anyonica parity: Error During Test at /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:116
+  Got exception outside of a @test
+  ArgumentError: Invalid categorifiability fixture /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/testdata/properties/categorifiability.json, case 1: expected four Booleans [ZSC, Lagrange, PDC, D-number]. Regenerate this fixture from the criterion results; do not reuse the preceding universal-grading output variable.
+  Stacktrace:
+    [1] validate_anyonica_data(data::JSON.Object{String, Any}, filename::String)
+      @ Main /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/test_utils.jl:246
+    [2] load_anyonica_data(filename::String)
+      @ Main /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/test_utils.jl:276
+    [3] (::var"#487#488")()
+      @ Main /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/categorifiability_tests.jl:104
+    [4] macro expansion
+      @ /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:117 [inlined]
+    [5] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Test/src/Test.jl:1777 [inlined]
+    [6] maybe_testset(f::var"#487#488", name::String; group::String, level::String)
+      @ Main /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:117
+    [7] maybe_testset(f::Function, level::String, name::String)
+      @ Main /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:136
+    [8] top-level scope
+      @ /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/categorifiability_tests.jl:4
+    [9] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Test/src/Test.jl:1777 [inlined]
+   [10] macro expansion
+      @ /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/categorifiability_tests.jl:103 [inlined]
+   [11] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base ./Base.jl:307
+   [12] IncludeInto
+      @ ./Base.jl:308 [inlined]
+   [13] include_test_file(filename::String)
+      @ Main /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:177
+   [14] macro expansion
+      @ /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:190 [inlined]
+   [15] macro expansion
+      @ ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Test/src/Test.jl:1777 [inlined]
+   [16] top-level scope
+      @ /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:188
+   [17] include(mod::Module, _path::String)
+      @ Base ./Base.jl:306
+   [18] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:317
+   [19] _start()
+      @ Base ./client.jl:550
+Converting rings to json object  40%  ETA: 0:00:03[KConverting rings to json object  80%  ETA: 0:00:01[KConverting rings to json object 100% Time: 0:00:04[K
+exporting json file
+Test Summary:                              | Pass  Error  Broken  Total     Time
+FusionRings.jl                             | 1810      1       3   1814  6m36.2s
+  Constructors                             |   90                    90  3m33.6s
+  Properties                               | 1522                  1522  1m52.2s
+  Operations                               |  108                   108     6.4s
+  Empty test file: subring_tests.jl        |                   1      1     0.0s
+  Empty test file: automorphism_tests.jl   |                   1      1     0.0s
+  Empty test file: numeric_tests.jl        |                   1      1     0.0s
+  Categorifiability criteria               |           1              1     3.8s
+    3. reference / Anyonica parity         |           1              1     1.5s
+  pseudo-unitary Drinfeld-center criterion |    4                     4    31.4s
+  PUDC is independent of codegree ordering |    3                     3     0.1s
+  Import / export                          |   74                    74    18.9s
+  Formatting and printing                  |    9                     9     7.2s
+RNG of the outermost testset: Random.Xoshiro(0x22668bb49f4e130e, 0xde04892c025b987a, 0xeb599e6f8338be21, 0x4965ee3d3e2ed852, 0x56fdc312e9c47d5f)
+ERROR: LoadError: Some tests did not pass: 1810 passed, 0 failed, 1 errored, 3 broken.
+in expression starting at /mnt/c/Users/default.LAPTOP-I1A9GRAU/Documents/GitHub/FusionRings/test/runtests.jl:187

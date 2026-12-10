@@ -1,7 +1,7 @@
 module FusionRings
 
 using Oscar, JSON, Base.Threads, Accessors
-using LinearAlgebra: eigen, eigvals, diag
+using LinearAlgebra: eigen, eigvals, diag, norm
 using ProgressMeter
 using UUIDs
 using Pkg

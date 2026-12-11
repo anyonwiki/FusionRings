@@ -77,6 +77,39 @@ end
 
 const fawc = from_anyonwiki_code
 const awc  = anyonwiki_code
+#changed: instead of storing generated cache in source directory store inside julia
+#user depot by default
+#cache K = (cache format version, artifact tree hash, oscar version)
+"""
+    _qqb_cache_root(artifact_id, oscar_version; base_directory=nothing)
+
+Return the directory for an algebraic number cache associated
+with a particular artifact and OSCAR version.
+"""
+function _qqb_cache_root(
+    artifact_id::AbstractString,
+    oscar_version;
+    base_directory = nothing
+)
+    if isnothing(base_directory)
+        if haskey(ENV, "FUSIONRINGS_CACHE_DIR")
+            base_directory = ENV["FUSIONRINGS_CACHE_DIR"]
+        else
+            base_directory = joinpath(first(DEPOT_PATH), "fusionrings")
+        end
+    end
+
+    isempty(base_directory) &&
+        throw(ArgumentError("Cache directory cannot be empty"))
+
+    return joinpath(
+        abspath(base_directory),
+        "cache-v1",
+        artifact_id,
+        "oscar-$(oscar_version)"
+    )
+end
+
 
 #changed: added cache validation helper
 """

@@ -143,16 +143,14 @@ function __init__()
 
   #split number data in separate files
   # these will be loaded on demand rather than all at the same time.
-  global datadir = joinpath(@__DIR__, "data")
-  fns = readdir(datadir)
-
-  ids = Oscar.load(joinpath(algebraic_numbers_data_path, "qqb_ids.mrdi"))
-  nf = length(ids)
-  if "split_number_data" ∉ fns || length(readdir(joinpath(datadir, "split_number_data"))) < nf
+global datadir = joinpath(@__DIR__, "data")
+splitdatapath = joinpath(datadir, "split_number_data")
+ids = Oscar.load(
+    joinpath(algebraic_numbers_data_path, "qqb_ids.mrdi")
+)
+if !_qqb_cache_complete(splitdatapath, ids)
     println("Dataset of algebraic numbers not yet optimized. Optimizing for future use.")
-
     # Create directory for numbers
-    splitdatapath = joinpath(datadir, "split_number_data/")
     mkpath(splitdatapath)
 
     println("Importing algebraic numbers.")

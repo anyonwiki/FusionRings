@@ -213,9 +213,11 @@ if !_qqb_cache_complete(splitdatapath, ids)
     println()
     # Export qqb numbers
     function exportnum(tuple)
-      path = joinpath(datadir, "split_number_data/", tuple[1]*".mrdi")
-      return Oscar.save(path, tuple[2])
-    end
+    path = joinpath(splitdatapath, tuple[1] * ".mrdi")
+    return Oscar.save(path, tuple[2])
+end
+
+    
 
     @showprogress desc="Exporting numbers separately." dt = 0.5 for num in qqb_nums
       exportnum(num)

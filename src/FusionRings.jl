@@ -78,6 +78,29 @@ end
 const fawc = from_anyonwiki_code
 const awc  = anyonwiki_code
 
+#changed: added cache validation helper
+"""
+    _qqb_cache_complete(directory, ids)
+
+Check whether the cache directory contains a file for every
+required algebraic number identifier.
+
+Additional cached numbers are permitted.
+"""
+function _qqb_cache_complete(
+    directory::AbstractString,
+    ids
+)::Bool
+
+    isdir(directory) || return false
+
+    return all(
+        id -> isfile(joinpath(directory, id * ".mrdi")),
+        ids
+    )
+end
+
+
 function __init__()
   # GLOBAL VARIABLES
   global QQb     = algebraic_closure(QQ)

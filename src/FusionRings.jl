@@ -176,8 +176,24 @@ function __init__()
 
   #split number data in separate files
   # these will be loaded on demand rather than all at the same time.
-global datadir = joinpath(@__DIR__, "data")
-splitdatapath = joinpath(datadir, "split_number_data")
+artifacts_file = joinpath(
+    @__DIR__, "..", "Artifacts.toml"
+)
+
+number_artifact_hash = Pkg.Artifacts.artifact_hash(
+    "AlgebraicNumbers",
+    artifacts_file
+)
+
+isnothing(number_artifact_hash) &&
+    error("AlgebraicNumbers artifact is not defined")
+
+global datadir = _qqb_cache_root(
+    string(number_artifact_hash),
+    Base.pkgversion(Oscar)
+)
+
+  splitdatapath = joinpath(datadir, "split_number_data")
 ids = Oscar.load(
     joinpath(algebraic_numbers_data_path, "qqb_ids.mrdi")
 )

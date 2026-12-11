@@ -24,6 +24,122 @@
   # QQBar ID helpers
   # ============================================================
 
+#Changed: AI assisted import/export tests
+  @testset "Algebraic number cache validation" begin
+
+  maybe_testset("basic", "Cache completeness") do
+
+    mktempdir() do directory
+
+      ids = ["a", "b", "c"]
+      cache = joinpath(directory, "cache")
+
+      # Test 1: Cache directory does not exist
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      mkpath(cache)
+
+      # Test 2: Empty cache
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 3: Incomplete cache
+      touch(joinpath(cache, "a.mrdi"))
+      touch(joinpath(cache, "b.mrdi"))
+
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 4: Correct file count, incorrect identifiers
+      touch(joinpath(cache, "d.mrdi"))
+
+      @test length(readdir(cache)) == length(ids)
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 5: Directory with an expected filename
+      mkpath(joinpath(cache, "c.mrdi"))
+
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      rm(joinpath(cache, "c.mrdi"))
+
+      # Test 6: All required files present
+      touch(joinpath(cache, "c.mrdi"))
+
+      @test FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 7: Additional cached algebraic numbers
+      touch(joinpath(cache, "e.mrdi"))
+
+      @test FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 8: Required file removed from complete cache
+      rm(joinpath(cache, "b.mrdi"))
+
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+    end
+  end
+end
+
+#added: ai assisted regression tests for caching location
+@testset "Algebraic number cache location" begin
+
+  maybe_testset("basic", "Cache namespace isolation") do
+
+    mktempdir() do directory
+
+      cache1 = FusionRings._qqb_cache_root(
+        "artifact_a", v"1.7.3";
+        base_directory = directory
+      )
+
+      cache2 = FusionRings._qqb_cache_root(
+        "artifact_a", v"1.7.3";
+        base_directory = directory
+      )
+
+      cache3 = FusionRings._qqb_cache_root(
+        "artifact_b", v"1.7.3";
+        base_directory = directory
+      )
+
+      cache4 = FusionRings._qqb_cache_root(
+        "artifact_a", v"1.8.0";
+        base_directory = directory
+      )
+
+      # Same artifact and OSCAR version
+      @test cache1 == cache2
+
+      # Different artifact revision
+      @test cache1 != cache3
+
+      # Different OSCAR version
+      @test cache1 != cache4
+
+      # Expected directory structure
+      @test cache1 == joinpath(
+        abspath(directory),
+        "cache-v1",
+        "artifact_a",
+        "oscar-1.7.3"
+      )
+
+      # Path construction does not create directories
+      @test !ispath(cache1)
+
+      # Environment override
+      withenv("FUSIONRINGS_CACHE_DIR" => directory) do
+
+        @test FusionRings._qqb_cache_root(
+          "artifact_a", v"1.7.3"
+        ) == cache1
+
+      end
+
+    end
+  end
+end
+
   @testset "qqb_id / from_qqb_id" begin
     maybe_testset("basic", "1. basic construction") do
       r = zn_fusion_ring(2)

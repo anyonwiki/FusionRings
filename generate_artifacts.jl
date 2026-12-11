@@ -60,6 +60,20 @@ function bind_tarball!( atfn, name, pth )
     end
 end
 
-for (name,path) in tarballs
-    bind_tarball!(atfn,name,path)
+#changed: prev each iteration independently modifies Artifacts.toml
+#now both artifact bindings prepared unsuccessfully before replacing Artifacts.toml
+mktempdir(dirname(atfn)) do tmp
+    staged_atfn = joinpath(tmp, "Artifacts.toml")
+
+    if isfile(atfn)
+        cp(atfn, staged_atfn)
+    end
+
+    for (name, path) in tarballs
+        bind_tarball!(staged_atfn, name, path)
+    end
+
+    mv(staged_atfn, atfn; force = true)
 end
+#updated bindings prepared in tmp file
+#if either download fails, og artifact declarations do not change

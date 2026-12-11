@@ -80,6 +80,65 @@
   end
 end
 
+#added: ai assisted regression tests for caching location
+@testset "Algebraic number cache location" begin
+
+  maybe_testset("basic", "Cache namespace isolation") do
+
+    mktempdir() do directory
+
+      cache1 = FusionRings._qqb_cache_root(
+        "artifact_a", v"1.7.3";
+        base_directory = directory
+      )
+
+      cache2 = FusionRings._qqb_cache_root(
+        "artifact_a", v"1.7.3";
+        base_directory = directory
+      )
+
+      cache3 = FusionRings._qqb_cache_root(
+        "artifact_b", v"1.7.3";
+        base_directory = directory
+      )
+
+      cache4 = FusionRings._qqb_cache_root(
+        "artifact_a", v"1.8.0";
+        base_directory = directory
+      )
+
+      # Same artifact and OSCAR version
+      @test cache1 == cache2
+
+      # Different artifact revision
+      @test cache1 != cache3
+
+      # Different OSCAR version
+      @test cache1 != cache4
+
+      # Expected directory structure
+      @test cache1 == joinpath(
+        abspath(directory),
+        "cache-v1",
+        "artifact_a",
+        "oscar-1.7.3"
+      )
+
+      # Path construction does not create directories
+      @test !ispath(cache1)
+
+      # Environment override
+      withenv("FUSIONRINGS_CACHE_DIR" => directory) do
+
+        @test FusionRings._qqb_cache_root(
+          "artifact_a", v"1.7.3"
+        ) == cache1
+
+      end
+
+    end
+  end
+end
 
   @testset "qqb_id / from_qqb_id" begin
     maybe_testset("basic", "1. basic construction") do

@@ -24,6 +24,63 @@
   # QQBar ID helpers
   # ============================================================
 
+#Changed: AI assisted import/export tests
+  @testset "Algebraic number cache validation" begin
+
+  maybe_testset("basic", "Cache completeness") do
+
+    mktempdir() do directory
+
+      ids = ["a", "b", "c"]
+      cache = joinpath(directory, "cache")
+
+      # Test 1: Cache directory does not exist
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      mkpath(cache)
+
+      # Test 2: Empty cache
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 3: Incomplete cache
+      touch(joinpath(cache, "a.mrdi"))
+      touch(joinpath(cache, "b.mrdi"))
+
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 4: Correct file count, incorrect identifiers
+      touch(joinpath(cache, "d.mrdi"))
+
+      @test length(readdir(cache)) == length(ids)
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 5: Directory with an expected filename
+      mkpath(joinpath(cache, "c.mrdi"))
+
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+      rm(joinpath(cache, "c.mrdi"))
+
+      # Test 6: All required files present
+      touch(joinpath(cache, "c.mrdi"))
+
+      @test FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 7: Additional cached algebraic numbers
+      touch(joinpath(cache, "e.mrdi"))
+
+      @test FusionRings._qqb_cache_complete(cache, ids)
+
+      # Test 8: Required file removed from complete cache
+      rm(joinpath(cache, "b.mrdi"))
+
+      @test !FusionRings._qqb_cache_complete(cache, ids)
+
+    end
+  end
+end
+
+
   @testset "qqb_id / from_qqb_id" begin
     maybe_testset("basic", "1. basic construction") do
       r = zn_fusion_ring(2)

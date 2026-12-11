@@ -730,7 +730,7 @@ end
 
 ringfieldinfo = """
     The following conventions are used in explaining the values of the dictionary:
-    * A qqb_id is a string that uniquely describes an algebraic number. It is formatted as a list of n integers a0, ..., an, separated by underscores, followed by a double underscore, followed by an integer i: "a0_a1_..._an__i". Here a0 to an are the coefficients of a polynomial a0 + a1*x + ... + an*x^n and i denotes the i'th root of that polynomial. The indexing of roots of the polynomial takes the real roots first, in increasing order. Then come complex conjugate pairs of roots, sorted first by increasing real part and second by increasing complex part.
+    * A qqb_id is a string that uniquely describes an algebraic number. It is formatted as a list of n integers a0, ..., an, separated by underscores, followed by a double underscore, followed by an integer i: "a0_a1_..._an__i". Here a0 to an are the coefficients of a polynomial a0 + a1*x + ... + an*x^n and i denotes the i'th root of that polynomial. The indexing of roots of the polynomial takes the real roots first, in increasing order. Then come complex roots, sorted first by increasing real part and second by increasing complex part.
     * A ctf, or complex tuple of floats, is a representation of a complex floating point number a + i b by vector [ a, b ] where a and b are real floating point numbers.
     * If A is a JSON array then A[i] is its i'th element.
 
@@ -798,7 +798,7 @@ ringfieldinfo = """
     * is_nilpotent: true if the ring is nilpotent, false if not.
     * is_simple: true if the ring is simple, false if not.
     * is_integral: true if the ring is integral, false if not.
-    * is_weakly_integral: true if the ring is nilpotent, false if not.
+    * is_weakly_integral: true if the ring is weakly_integral, false if not.
     * is_non_trivially_graded: true if the ring has a non-trivial grading, false if not.
     * is_commutative: true if the ring is commutative, false if not.
     * realizations: JSON dictionary mapping kinds of realizations of the fusion ring in terms of other fusion rings using specific constructions. At the moment the only available key is "tensor_product" which points to a list of lists of uuids whose tensor product results in the current fusion ring.

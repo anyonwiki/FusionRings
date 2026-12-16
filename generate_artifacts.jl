@@ -11,12 +11,12 @@ atfn = joinpath( @__DIR__ , "Artifacts.toml" )
 
 
 # when running script we want the data to come from newest commit
-#updated: 
-#use case: if we want to rever to a specific change
-# Retrieve the latest database revision
-#julia --project=. generate_artifacts.jl
+# updated: 
+# use case: if we want to refer to a specific change
+## Retrieve the latest database revision
+# julia --project=. generate_artifacts.jl
 ## Retrieve a specific database revision
-#julia --project=. generate_artifacts.jl badbfe299dd533c12a84e817f5890059705e0a3c
+# julia --project=. generate_artifacts.jl badbfe299dd533c12a84e817f5890059705e0a3c
 repo   = "anyonwiki/AnyonWikiDatabase"
 branch = "main"
 

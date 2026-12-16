@@ -390,29 +390,56 @@ exportpropertiesjson[ "universal_grading", json ]
 (* ::Subsection:: *)
 (*Categorifiability*)
 
-
-inputrings = FRBC/@codes;
+inputrings = FRBC /@ codes;
 input = codes;
 
-data = PMap[ 
-	TimeConstrained[
-		FC[#] -> {
-			ZSCriterion[#], 
-			LCriterion[#],
-			Catch[PDCCriterion[#],False], 
-			Catch[DNCriterion[#],False]
-			},
-		20,
-		Missing[]
-	]&,
-	inputrings
+ClearAll[computeCriterionResults];
+
+computeCriterionResults[ring_] := Module[{result},
+
+    result = TimeConstrained[
+        Catch[
+            Check[
+                {
+                    ZSCriterion[ring],
+                    LCriterion[ring],
+                    PDCCriterion[ring],
+                    DNCriterion[ring]
+                },
+                $Failed
+            ],
+            _,
+            Function[{value, tag}, $Failed]
+        ],
+        20,
+        $Failed
+    ];
+
+    If[
+        MatchQ[
+            result,
+            {
+                True | False,
+                True | False,
+                True | False,
+                True | False
+            }
+        ],
+        result,
+        Null
+    ]
 ];
 
-json = tojson[ 
-	input,
-	output,
-	"Input: formal code of fusion ring, " <> 
-	"Output: list of booleans indicating whether resp the zero spectrum criterion, Lagrange Criterion, Pivotal Drinfeld Center Criterion, and d-number Criterion rule out categorification."
+output = Map[computeCriterionResults, inputrings];
+
+json = tojson[
+    input,
+    output,
+    "Input: formal code of fusion ring, " <>
+    "Output: list of booleans indicating whether " <>
+    "the zero spectrum criterion, Lagrange criterion, " <>
+    "pivotal Drinfeld center criterion, and d-number " <>
+    "criterion rule out categorification."
 ];
 
-exportpropertiesjson[ "categorifiability", json ]
+exportpropertiesjson["categorifiability", json];

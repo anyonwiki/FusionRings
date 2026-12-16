@@ -77,6 +77,62 @@ end
 
 const fawc = from_anyonwiki_code
 const awc  = anyonwiki_code
+#changed: instead of storing generated cache in source directory store inside julia
+#user depot by default
+#cache K = (cache format version, artifact tree hash, oscar version)
+"""
+    _qqb_cache_root(artifact_id, oscar_version; base_directory=nothing)
+
+Return the directory for an algebraic number cache associated
+with a particular artifact and OSCAR version.
+"""
+function _qqb_cache_root(
+    artifact_id::AbstractString,
+    oscar_version;
+    base_directory = nothing
+)
+    if isnothing(base_directory)
+        if haskey(ENV, "FUSIONRINGS_CACHE_DIR")
+            base_directory = ENV["FUSIONRINGS_CACHE_DIR"]
+        else
+            base_directory = joinpath(first(DEPOT_PATH), "fusionrings")
+        end
+    end
+
+    isempty(base_directory) &&
+        throw(ArgumentError("Cache directory cannot be empty"))
+
+    return joinpath(
+        abspath(base_directory),
+        "cache-v1",
+        artifact_id,
+        "oscar-$(oscar_version)"
+    )
+end
+
+
+#changed: added cache validation helper
+"""
+    _qqb_cache_complete(directory, ids)
+
+Check whether the cache directory contains a file for every
+required algebraic number identifier.
+
+Additional cached numbers are permitted.
+"""
+function _qqb_cache_complete(
+    directory::AbstractString,
+    ids
+)::Bool
+
+    isdir(directory) || return false
+
+    return all(
+        id -> isfile(joinpath(directory, id * ".mrdi")),
+        ids
+    )
+end
+
 
 function __init__()
   # GLOBAL VARIABLES
@@ -120,16 +176,30 @@ function __init__()
 
   #split number data in separate files
   # these will be loaded on demand rather than all at the same time.
-  global datadir = joinpath(@__DIR__, "data")
-  fns = readdir(datadir)
+artifacts_file = joinpath(
+    @__DIR__, "..", "Artifacts.toml"
+)
 
-  ids = Oscar.load(joinpath(algebraic_numbers_data_path, "qqb_ids.mrdi"))
-  nf = length(ids)
-  if "split_number_data" ∉ fns || length(readdir(joinpath(datadir, "split_number_data"))) < nf
+number_artifact_hash = Pkg.Artifacts.artifact_hash(
+    "AlgebraicNumbers",
+    artifacts_file
+)
+
+isnothing(number_artifact_hash) &&
+    error("AlgebraicNumbers artifact is not defined")
+
+global datadir = _qqb_cache_root(
+    string(number_artifact_hash),
+    Base.pkgversion(Oscar)
+)
+
+  splitdatapath = joinpath(datadir, "split_number_data")
+ids = Oscar.load(
+    joinpath(algebraic_numbers_data_path, "qqb_ids.mrdi")
+)
+if !_qqb_cache_complete(splitdatapath, ids)
     println("Dataset of algebraic numbers not yet optimized. Optimizing for future use.")
-
     # Create directory for numbers
-    splitdatapath = joinpath(datadir, "split_number_data/")
     mkpath(splitdatapath)
 
     println("Importing algebraic numbers.")
@@ -143,9 +213,11 @@ function __init__()
     println()
     # Export qqb numbers
     function exportnum(tuple)
-      path = joinpath(datadir, "split_number_data/", tuple[1]*".mrdi")
-      return Oscar.save(path, tuple[2])
-    end
+    path = joinpath(splitdatapath, tuple[1] * ".mrdi")
+    return Oscar.save(path, tuple[2])
+end
+
+    
 
     @showprogress desc="Exporting numbers separately." dt = 0.5 for num in qqb_nums
       exportnum(num)

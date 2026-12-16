@@ -24,7 +24,7 @@
   # QQBar ID helpers
   # ============================================================
 
-#Changed: AI assisted import/export tests
+#Changed: AI proposed assisted import/export tests
   @testset "Algebraic number cache validation" begin
 
   maybe_testset("basic", "Cache completeness") do
@@ -80,7 +80,7 @@
   end
 end
 
-#added: ai assisted regression tests for caching location
+#added: AI proposed assisted regression tests for caching location
 @testset "Algebraic number cache location" begin
 
   maybe_testset("basic", "Cache namespace isolation") do

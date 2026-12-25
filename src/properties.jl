@@ -462,7 +462,7 @@ function sub_fusion_ring_subsets(fr::FusionRing)::Vector{Vector{Int}}
       push!(result, S)
     end
   end
-  return result
+  return sort( result )
 end
 
 #┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓

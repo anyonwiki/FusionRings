@@ -261,6 +261,8 @@ function qqb_id_rep(s::String)::String
   return fix_poly_string("[" * string(R(coeffs)) * "]_{" * n * "}")
 end
 
+qqb_id_rep(x::QQBarFieldElem)::String = qqb_id_rep(qqb_id(x))
+
 function fix_fractions(str::String)::String
   return replace(str, r"(?<p>\d+)//(?<q>\d+)" => s"\\frac{\g<p>}{\g<q>}")
 end

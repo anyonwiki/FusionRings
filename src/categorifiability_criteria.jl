@@ -458,7 +458,7 @@ function pudc_criterion_explanation(
       return (
         true,
         (frac, i),
-        pudc_explanation(frac, i),
+        pudc_explanation(frac, i, codegrees, c1),
       )
     end
   end

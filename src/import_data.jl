@@ -954,7 +954,7 @@ function auto_complete_missing_info(fr::FusionRing)::FusionRing
 
   fpds = frobenius_perron_dimensions(fr)
 
-  fcds = formal_codegrees(fr)
+  fcds = is_commutative(fr) ? formal_codegrees(fr) : missing
 
   # way to expensive to autocomplete in general
   # TODO: can be (partially) completed for special cases

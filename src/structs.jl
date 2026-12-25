@@ -199,7 +199,7 @@ function fusion_ring(
   elseif names isa Vector
     mscnames(string.(names))
   else
-    Dict(k => convert_nms(v) for (k, v) in names)
+    merge( _nonames, Dict(k => convert_nms(v) for (k, v) in names) )
   end
 
   texnms = if ismissing(tex_names)
@@ -207,7 +207,7 @@ function fusion_ring(
   elseif tex_names isa Vector
     mscnames(string.(tex_names))
   else
-    Dict(k => convert_nms(v) for (k, v) in tex_names)
+    merge( _nonames, Dict(k => convert_nms(v) for (k, v) in tex_names) )
   end
 
   # LEGACY compatibility

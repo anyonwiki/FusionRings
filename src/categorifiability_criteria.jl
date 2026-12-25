@@ -328,7 +328,7 @@ function pdc_criterion_explanation(
     }
   },
   String
-}
+  }
   if !is_commutative(ring)
     return (
       false,
@@ -354,9 +354,9 @@ function pdc_criterion_explanation(
 
     # if c_j/c_i is an algebraic integer for all i there is no obstruction
     if isempty(localproblems) 
-    return (
-      false,
-      nothing,
+      return (
+        false,
+        nothing,
         "The pivotal Drinfeld center criterion found no obstruction"
       )
     end
@@ -381,16 +381,16 @@ function pdc_explanation(witness::Tuple{Vector{Tuple{Int64,QQBarFieldElem}},Vect
     minpolstring(x) * "\$,\n"
   end
 
-  return "The fusion ring does not have a complex pivotal categorification " *
-         "because its formal codegrees \$c_{i}\$ equal " *
-         cdstring *
-         " and therefore: \n" *
-         nonalgintstr *
-         "so there exists no value of \$j \\in \\{1,\\ldots,$r\\}\$ "* 
+  return "The fusion ring does not have a complex pivotal categorification " * 
+  "because its formal codegrees \$c_{i}\$ equal " *
+  cdstring *
+  " and therefore: \n" *
+  nonalgintstr *
+  "so there exists no value of \$j \\in \\{1,\\ldots,$r\\}\$ "*
   "such that \$\\frac{c_{j}}{c_{i}}\$ is an algebraic integer for all " *
-         "\$i \\in \\{1,\\ldots,$r\\}\$, which needs to be the case for " *
-         "a complex pivotal fusion category according to the pivotal Drinfeld center " * 
-         "criterium from 10.1007/s11005-022-01542-1, Theorem 2.3."
+  "\$i \\in \\{1,\\ldots,$r\\}\$, which needs to be the case for " *
+  "a complex pivotal fusion category according to the pivotal Drinfeld center " *
+  "criterium from 10.1007/s11005-022-01542-1, Theorem 2.3." 
 end
 
 function minpolstring(x::QQBarFieldElem)::String
@@ -578,7 +578,7 @@ function dn_criterion_explanation(
     is_dnum, ind, info = is_d_number_explanation(c)
 
     is_dnum && continue
-      
+
     if isnothing(ind)
       return ( 
         true, 
@@ -587,7 +587,7 @@ function dn_criterion_explanation(
         qqb_id_rep(c) *
         " is not an algebraic integer and therefore not a d-number."
       )
-    else 
+    else
       return ( true, ( c, ind ), dn_explanation(c,i,ind) )
     end
   end
@@ -1035,3 +1035,5 @@ function os_criterion(ring::FusionRing)::Bool
 
   return false
 end
+
+const osc_criterion = os_criterion

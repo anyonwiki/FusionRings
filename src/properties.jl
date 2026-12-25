@@ -556,7 +556,7 @@ end
 export which_permutation
 #changed: fixed caching
 """
-    which_permutation(fr1, fr2, all=false, short_circuit=true)::Union{Nothing,Vector{Int64}}
+    which_permutation(fr1; fr2, all=false, short_circuit=true)::Union{Nothing,Vector{Vector{Int64}}}
 
     Returns a list with a permutation such that `permute( perm, fr1 ) == fr2` or nothing if none exist.
     If all=true, returns all permutations such that `permute( perm, fr1 ) == fr2` or nothing if none exist.

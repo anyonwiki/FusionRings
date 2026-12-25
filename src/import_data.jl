@@ -71,7 +71,7 @@ function from_qqb_id(s::String)
     else
       spl = split(s, "_")
       l   = length(spl)
-      n   = parse(Int64, last(spl))
+      n   = parse(BigInt, last(spl))
       cfs = ZZ.(parse.(Int64, spl[1:(end - 2)]))
 
       qqbval = sort(roots(QQBar, polynomial(ZZ, cfs)); by = root_sort_crit)[n]

@@ -255,7 +255,7 @@ end
 function qqb_id_rep(s::String)::String
   R, x = QQ["x"]
   nums = split(s,"_")
-  coeffs = parse.(Int64, nums[1:end-2])
+  coeffs = parse.(BigInt, nums[1:end-2])
   n = nums[end]
 
   return fix_poly_string("[" * string(R(coeffs)) * "]_{" * n * "}")

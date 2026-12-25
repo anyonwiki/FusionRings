@@ -162,7 +162,16 @@ function permute(σ::Vector{Int}, r::FusionRing)::FusionRing
 
   ucs = r.upper_central_series
   if !ismissing(ucs)
-    ucs = [(permute_indices(t[1]), t[2]) for t in ucs]
+    old_prev = collect(1:n) # previous term, as sorted indices of r
+    new_prev = collect(1:n) # previous term, as sorted indices of the permuted ring 
+    new_ucs  = empty(ucs) 
+    for t in ucs
+      old_abs = old_prev[t[1]]
+      push!(new_ucs, ([findfirst(==(iσ[x]), new_prev) for x in old_abs], t[2]))
+      old_prev = sort(old_abs)
+      new_prev = sort(iσ[old_abs])
+    end
+    ucs = new_ucs
   end
 
   return change_properties(

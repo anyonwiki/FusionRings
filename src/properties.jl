@@ -641,7 +641,7 @@ function which_permutation(
         push!(allperms, uσ1[p[iuσ2]])
       end
     end
-
+    
     isempty(allperms) ? return nothing
 
     return allperms
@@ -1609,7 +1609,7 @@ function which_injection(subring::FusionRing, ring::FusionRing)
 
     inj = Dict{Int, Int}()
     @inbounds for i in 1:rs
-      inj[i] = S[perm[i]]
+      inj[perm[i]] = S[i]
     end
     return inj
   end

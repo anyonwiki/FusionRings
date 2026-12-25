@@ -324,7 +324,13 @@ function pdc_criterion_explanation(
   force_compute::Bool = false,
 )::Tuple{
   Bool,
-  Union{Nothing,Tuple{Vector{Tuple{Int64,QQBarFieldElem}}},Vector{QQBarFieldElem}},
+  Union{
+    Nothing,
+    Tuple{
+      Vector{Tuple{Int64,QQBarFieldElem}},
+      Vector{QQBarFieldElem}
+    }
+  },
   String
 }
   if !is_commutative(ring)

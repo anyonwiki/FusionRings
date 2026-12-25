@@ -374,23 +374,15 @@ function pdc_criterion_explanation(
   return ( true, witness, pdc_explanation(probcases) )
 end
 
-function pdc_explanation(probcases::Tuple{Vector{Tuple{Int64,QQBarFieldElem}},Vector{QQBarFieldElem}})::String
-  problems = first(probcases)
-  codegrees = last(probcases)
-  mps(tup) = (minpolstring ∘ last)(tup)
+function pdc_explanation(witness::Tuple{Vector{Tuple{Int64,QQBarFieldElem}},Vector{QQBarFieldElem}})::String
+  problems, codegrees = witness
   r = length(problems)
-  polystrings = mps.(problems)
 
   cdstring = "(" * join( qqb_id_rep.(codegrees), ", "  )* ")"
-
-  function jstring(j)
-    i = probcases[j][1]
-    "\$\\frac{c_{$j}}{c_{$i}}\$ has minimal polynomial \$" * polystrings(j) *"\$,\n" 
-  end
-
   nonalgintstr = ""
-  for j in 1:r
-    nonalgintstr = nonalgintstr*jstring(j)
+  for ( j, ( i, x ) ) in enumerate(problems)
+    nonalgintstr *= "\$\\frac{c_{$j}}{c_{$i}}\$ has minimal polynomial \$" *
+    minpolstring(x) * "\$,\n"
   end
 
   return "The fusion ring does not have a complex pivotal categorification " *
@@ -399,7 +391,7 @@ function pdc_explanation(probcases::Tuple{Vector{Tuple{Int64,QQBarFieldElem}},Ve
          " and therefore: \n" *
          nonalgintstr *
          "so there exists no value of \$j \\in \\{1,\\ldots,$r\\}\$ "* 
-         "such that \$\frac{c_{j}}{c_i}\$ is an algebraic integer for all " * 
+  "such that \$\\frac{c_{j}}{c_{i}}\$ is an algebraic integer for all " *
          "\$i \\in \\{1,\\ldots,$r\\}\$, which needs to be the case for " *
          "a complex pivotal fusion category according to the pivotal Drinfeld center " * 
          "criterium from 10.1007/s11005-022-01542-1, Theorem 2.3."

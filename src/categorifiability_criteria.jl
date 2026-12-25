@@ -565,22 +565,41 @@ end
 
 function dn_criterion_explanation(
   fr::FusionRing; force_compute::Bool = false
-)::(Bool, Union{Nothing,Tuple{QQBarFieldElem,Int64}}, String)
-  is_commutative(fr) || return (false, nothing, "At the moment, the d-number criterium is only implemented for commutative fusion rings.")
+  )::Tuple{Bool, Union{Nothing,Tuple{QQBarFieldElem,Int64}}, String}
+
+  if !is_commutative(fr) 
+    return (
+      false, 
+      nothing, 
+      "At the moment, the d-number criterium is only implemented for commutative fusion rings."
+    )
+  end
+
   codegrees = formal_codegrees(fr; force_compute = force_compute)
 
   for i in 1:length(codegrees)
     c = codegrees[i]
     is_dnum, ind, info = is_d_number_explanation(c)
+
     is_dnum && continue
       
-    if isnothing(info) && info === "Not an algebraic integer"
-      return ( true, (c,-1), "The $i'th codegree "*qqb_id_rep(c)*" is not an algebraic number and therefore not a d-number.")
+    if isnothing(ind)
+      return ( 
+        true, 
+        (c,-1), 
+        "The $i'th codegree " * 
+        qqb_id_rep(c) *
+        " is not an algebraic integer and therefore not a d-number."
+      )
     else 
-      return ( true, (c,ind), dn_explanation(c,i,ind) )
+      return ( true, ( c, ind ), dn_explanation(c,i,ind) )
     end
   end
-  return ( false, nothing, "The d-number criterium found no obstruction to categorification." )
+  return ( 
+    false, 
+    nothing, 
+    "The d-number criterium found no obstruction to categorification." 
+  )
 end
 
 function dn_explanation(c::QQBarFieldElem,i::Int64,ind::Int64,)

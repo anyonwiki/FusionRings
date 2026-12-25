@@ -401,7 +401,7 @@ export is_simple
 
 Returns true if `fr` has no non-trivial sub fusion rings and false otherwise.
 """
-
+# TODO: this should be true if ring has no proper ideals instead 
 function is_simple(fr::FusionRing)::Bool
   return isempty(sub_fusion_rings(fr))
 end

@@ -1509,19 +1509,26 @@ function numeric_characters(ring::FusionRing, tries::Int = 64, tol::Real = 1e-12
   return sortslices(V; dims = 1, by = num_char_sort_crit)
 end
 
-# Numeric sort criterion for characters
-function num_char_sort_crit(v)
-  # for normalizing demands
-  norm(vec) = sqrt(sum(abs2.(vec)))
-  # Check whether all elements are real
-  are_real(vec) = (Int ∘ all)(abs(imag(x)) < 1e-14 for x in vec ./ norm(vec))
-  # Abs values of elements of v
-  absval(vec) = abs2.(vec)
-  # Angles of elements of v
-  angl(vec) = angle.(vec)
+# Numeric sort criterion for characters. It mirrors char_sort_crit: rounding
+# errors are removed first, so that the order does not depend on them.
+function num_char_sort_crit(v; tol = 1e-9)
+  scale    = maximum(abs, v)
+  clean(x) = abs(x) < tol * scale ? 0.0 : x
+  rnd(x)   = round(x; sigdigits = 9)
+  w        = [ complex( clean(real(z)), clean(imag(z)) ) for z in v ]
 
-  return (- are_real(v), angl(v), absval(v))
+  # Check whether all elements are real
+  are_real = Int(all(z -> imag(z) == 0, w))
+
+  # Angles of elements of v as a fraction of a full turn (NaN for 0, as in char_sort_crit)
+  angl = [z == 0 ? NaN : rnd(angle(z) / (2pi)) for z in w]
+
+  # Abs values of elements of v
+  absval = [rnd(abs2(z)) for z in w]
+
+  return (- are_real, angl, absval)
 end
+
 
 #┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 #┃                                  is_commutative                                 ┃

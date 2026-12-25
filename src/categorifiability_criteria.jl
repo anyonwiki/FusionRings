@@ -341,7 +341,7 @@ function pdc_criterion_explanation(
     )
   end
 
-  c = formal_codegrees(fr; force_compute = force_compute)
+  c = formal_codegrees(ring; force_compute = force_compute)
   r = rank(ring)
 
   # We collect the simplest problematic fractions for each j 

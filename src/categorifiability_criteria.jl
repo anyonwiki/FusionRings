@@ -945,6 +945,7 @@ function zs_criterion(ring::FusionRing)::Bool
   return false
 end
 
+const zsc_criterion = zs_criterion
 
 #┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 #┃                              one spectrum criterion                             ┃

@@ -347,35 +347,31 @@ function pdc_criterion_explanation(
   # We collect the simplest problematic fractions for each j 
   # and store them in `problems`. If every j has a problematic fraction 
   # the criterion worked and we return 
-  problems = fill( (0,QQBar(0)), r )
+  problems = Tuple{Int64,QQBarFieldElem}[]
 
-  for j1 in 1:r
-    localproblems = []
+  for j in 1:r
+    localproblems = Tuple{Int64,QQBarFieldElem}[]
     for i in 1:r 
       x = c[j]//c[i]
       is_algebraic_integer(x) || push!(localproblems,x)
     end
-    isempty(localproblems) && continue
 
-    # Prefer numbers with smaller minimal_polynomial 
-    numsize(pol) = degree(minimal_polynomial(pol))
-    problems[j1] = minimum(polsize, localproblems)
-  end
-
-  probcases = filter( x -> x[0] ≠ 0, problems )
-  if length(probcases) < r 
+    # if c_j/c_i is an algebraic integer for all i there is no obstruction
+    if isempty(localproblems) 
     return (
       false,
       nothing,
-      "The pivotal Drinfeld center criterion found no obstruction.",
-    )
-  else
-    return (
-      true, 
-      ( probcases, c ),
-      pdc_explanation(probcases)
-    )
+        "The pivotal Drinfeld center criterion found no obstruction"
+      )
+    end
+
+    # Prefer numbers with  minimal_polynomial of small degree
+    _, k = findmin( p -> degree(p[2]), localproblems )
+    push!(problems,localproblems[k])
   end
+
+  witness = ( probcases, c)
+  return ( true, witness, pdc_explanation(probcases) )
 end
 
 function pdc_explanation(probcases::Tuple{Vector{Tuple{Int64,QQBarFieldElem}},Vector{QQBarFieldElem}})::String

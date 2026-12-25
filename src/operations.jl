@@ -118,12 +118,11 @@ end
 #TODO: implement permute for permutations from OSCAR
 export permute
 
-"""permute(perm::Vector{Int},r::FusionRing)::FusionRing – return a new `FusionRing` with all data
-    permuted by `perm`.
+"""permute(perm::Vector{Int},r::FusionRing)::FusionRing returns a new `FusionRing` with all data
+    permuted by `perm` but indexed using the same labels.
    `perm[1]` **must** equal 1 to keep the vacuum first.
 """
 
-#changed: Reindex labels and every simple-indexed cache consistently, even when the multiplication table is symmetric.
 function permute(σ::Vector{Int}, r::FusionRing)::FusionRing
   n = rank(r)
   n == length(σ) || throw(ArgumentError("perm length ≠ rank"))

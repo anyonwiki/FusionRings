@@ -521,6 +521,7 @@ function realizations(fr::FusionRing; force_compute = false)::Dict{String, Any}
     isempty(vals) ||
     any(ismissing, vals) ||
     any(isnothing, vals) ||
+    !haskey(rlztns,"tensor_product") ||
     force_compute
 
   if compute

@@ -652,7 +652,7 @@ end
 # the permutation σv that sorts v. The symmetries are thus of the form
 # inverseperm(σv) ∘ g ∘ σv. If sorted=true it is assumed that v is sorted
 
-function symmetries(v; sorted = false)::Tuple{PermGroup, PermGroupElem}
+function symmetries(v; sorted = false)::Union{Nothing,Tuple{PermGroup, PermGroupElem}}
   is_empty(v) && return nothing
 
   n = size(v, 1)

@@ -977,9 +977,11 @@ function auto_complete_missing_info(fr::FusionRing)::FusionRing
   ucs = upper_central_series(fr)
 
   # need to manually check and add for this property
-  rlztns = fr.realizations
-  if ismissing(rlztns["tensor_product"]) || isnothing(rlztns["tensor_product"])
-    rlztns["tensor_product"] = decompositions(fr; kind = "tensor_product")
+  rlztns = copy(fr.realizations) # shouldn't write into dictionary
+  tp = get( rlztns, "tensor_product", missing )
+  if ismissing(tp) || isnothing(tp)
+    rlztns["tensor_product"] = 
+      [ [ uuid(f) for f in dec ] for dec in decompositions(fr; kind = "tensor_product") ]
   end
 
   # automatically loads if stored and computes if missing

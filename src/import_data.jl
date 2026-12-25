@@ -992,7 +992,7 @@ function auto_complete_missing_info(fr::FusionRing)::FusionRing
     uuid                        = id,
     anyonwiki_code              = awc,
     names                       = nms,
-    tex_names                    = tnms,
+    tex_names                   = tnms,
     labels                      = lbls,
     characters                  = chrs,
     sub_fusion_rings            = sfr,

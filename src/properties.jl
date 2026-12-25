@@ -948,11 +948,18 @@ function adjoint_fusion_ring(
   ucs = ring.upper_central_series
 
   if !ismissing(ucs) && !force_compute
-    if length(ucs) == 1
-      return (ucs[1][1], from_uuid(ucs[1][2]))
-    else
-      return (ucs[2][1], from_uuid(ucs[2][2]))
-    end
+    S, id = ucs[min(2,length(ucs))]
+    known = from_uuid(id)
+    sS    = sort(S)
+    submt = multiplication_table(ring)[ sS, sS, sS ]
+    
+    # Need to make sure the order of the elements are correct 
+    
+    multiplication_table(known) == submt && return (S,known)
+
+    perm = first( which_permutation( known, fusion_ring(submt; skip_check = true ) ) )
+
+    return ( S, permute( perm, known ) )
   end
 
   d(i) = conjugate_element(ring, i)

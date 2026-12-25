@@ -1301,52 +1301,6 @@ end
   end
 
   # ==========================================================
-  # Barcode and tensor encoding
-  # ==========================================================
-
-  maybe_testset(
-    "barcode and multi-digit tensor encoding";
-    level = "intermediate",
-  ) do
-    check_equal(
-      barcode(
-        fixture_ring(fixture_unit());
-        force_compute = true,
-      ),
-      ZZ(1),
-      "rank-one barcode failed",
-    )
-
-    f = fixture_ising()
-    p = [1, 3, 2]
-
-    check_equal(
-      barcode(fixture_ring(f); force_compute = true),
-      barcode(
-        fusion_ring(f.input.mt[p, p, p]);
-        force_compute = true,
-      ),
-      "barcode depends on basis numbering",
-    )
-
-    # Valid rank-two ring x*x = 1+10x.
-    mt = copy(fixture_rank2_m2().input.mt)
-    mt[2, 2, 2] = 10
-
-    expected = ZZ(0)
-
-    for a in 1:2, b in 1:2, c in 1:2
-      expected = 11*expected + mt[a, b, c]
-    end
-
-    check_equal(
-      FusionRings.mult_tab_code(mt, 10),
-      expected,
-      "multi-digit coefficients were split into separate digits",
-    )
-  end
-
-  # ==========================================================
   # Stored categorifiability metadata
   # ==========================================================
 

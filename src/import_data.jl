@@ -664,8 +664,6 @@ function auttojs(fr::FusionRing)
   remove_unit_cycles(cyc) = filter(x -> length(x) != 1, cyc)
   cyc = remove_unit_cycles.(cycles.(mgs))
 
-  gap_id = small_group_identification(ag)
-
   return Dict("group" => tex_describe(ag), "cycles" => cyc)
 end
 

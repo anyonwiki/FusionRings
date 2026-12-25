@@ -134,15 +134,15 @@ Rank is 2n. Objects are:
 - n+1..2n: "rho*g" sector (s X_g), indexed by g=1..n as n+g.
 """
 function HI_fusion_ring(g::Group)::FusionRing
-  ct = cayley_table(g);
-  names = mscnames(["HI(" * describe(g) * ")"])
-  tex_names = mscnames(["\\mathrm{HI}(" * tex_describe(g) * ")"])
+  ct = cayley_table(g)
+  names = ["HI(" * describe(g) * ")"]
+  tex_names = ["\\mathrm{HI}(" * tex_describe(g) * ")"]
   return HI_fusion_ring(ct; names = names, tex_names = tex_names, checktable = false)
 end
 
 function HI_fusion_ring(
-  tab::Matrix{Int64}; names::Vector{String} = ["HI(G)"], checktable::Bool = true
-)
+  tab::Matrix{Int64}; names::Vector{String} = ["HI(G)"], tex_names::Vector{String} = String[], checktable::Bool = true
+)::FusionRing
   if checktable
     _is_group_table(tab) ||
       throw(ArgumentError("FusionRingHI: table must be a group multiplication table."))
@@ -194,7 +194,7 @@ function HI_fusion_ring(
   labels = [string(i) for i in 1:n]
   append!(labels, ["ρ"*subscript_integer(i) for i in 1:n])
 
-  return fusion_ring(mt; names = names, labels = labels)
+  return fusion_ring(mt; names = names, tex_names = tex_names labels = labels)
 end
 
 # Helper function for HI_fusion_ring
@@ -222,8 +222,8 @@ Build the Tambara–Yamagami fusion ring for a group with multiplication table `
 Rank is n+1 (group elements + one extra object).
 """
 function TY_fusion_ring(g::Group)::FusionRing
-  names = mscnames(["TY(" * describe(g) * ")"])
-  tex_names = mscnames(["TY(" * tex_describe(g) * ")"])
+  names = ["TY(" * describe(g) * ")"]
+  tex_names = ["TY(" * tex_describe(g) * ")"]
   return TY_fusion_ring(cayley_table(g); names = names, tex_names = tex_names)
 end
 
@@ -269,7 +269,8 @@ function TY_fusion_ring(tab::AbstractMatrix{<:Integer}; names::Vector{String} = 
   push!(labels, "m")
 
   default_names = isempty(names) ? _nonames : mscnames(names)
-  return fusion_ring(mt; names = default_names, labels = labels)
+  default_tex_names = isempty(tex_names) ? _nonames : mscnames(tex_names)
+  return fusion_ring(mt; names = default_names, tex_names = default_tex_names, labels = labels)
 end
 
 # Helper function for TY_fusion_ring, HI_fusion_ring, and group_fusion_ring

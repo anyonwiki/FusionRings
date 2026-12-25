@@ -16,7 +16,6 @@ export CriterionStatus,
   osc_criterion
 
 
-  #changed: added exports and data structure for storing categorifiability data
   @enum CriterionStatus begin
   Obstructed
   NoObstructionFound
@@ -78,7 +77,6 @@ end
 #data[:csp].reason
 #data[:csp].failed_input
 
-#changed: helps with with reasons behind faliure
 function computation_failed_result(
   reason::AbstractString,
   err;
@@ -245,8 +243,6 @@ function csp_result(
 end
 
 
-#changed: Format  exact | approximate coefficient correctly and remove
-#  undefined aprstr variable.
 function csp_explanation(
   coeff::QQBarFieldElem,
   indices::NTuple{3,Int},

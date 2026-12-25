@@ -931,7 +931,7 @@ function auto_complete_missing_info(fr::FusionRing)::FusionRing
   mt = multiplication_table(fr)
 
   # should always be defined but just in case...
-  id = ismissing(fr.uuid) ? UUIDs.uuid1() : fr.uuid
+  id = ismissing(fr.uuid) ? string(UUIDs.uuid1()) : fr.uuid
 
   # can't be autocompleted
   awc = fr.anyonwiki_code

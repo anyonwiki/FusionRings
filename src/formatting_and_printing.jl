@@ -68,9 +68,9 @@ export set_naming_priority!
 
 function set_naming_priority!(v::Vector{String})
   v ⊈ _naming_priority_order && error(
-    "The priorities given for naming should be a subset of [ \"quantum_group\", \"group_like\", \"physics\", \"miscellaneous\" ] ",
+    "The priorities given for naming should be a subset of [ \"quantum_group_like\", \"group_like\", \"physics\", \"miscellaneous\" ] ",
   )
-  np = v
+  np = copy(v)
   for s in _naming_priority_order
     s ∉ np && push!(np, s)
   end
@@ -80,7 +80,7 @@ end
 export set_naming_exceptions!
 
 function set_naming_exceptions!(b::Bool)
-  return _naming_allow_exceptions = b
+  return global _naming_allow_exceptions = b
 end
 
 function set_naming_exceptions(d::Dict{Vector{Int64}, String})
@@ -93,7 +93,7 @@ end
 
 function name(fr::FusionRing)
   c = anyonwiki_code(fr)
-  haskey(_naming_exceptions, c) && return _naming_exceptions[c]
+  _naming_allow_exceptions && haskey( _naming_exceptions, c ) && return _naming_exceptions[c]
 
   nms = names(fr)
 

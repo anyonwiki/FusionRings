@@ -522,16 +522,18 @@ function pudc_result(
 end
 
   
-function pudc_explanation( frac, int, codegrees )
+function pudc_explanation( frac, int, codegrees, fpd )
   mps = minpolstring(frac)
   cdstring = "(" * join( qqb_id_rep.(codegrees), ", "  )* ")"
 
   "The fusion ring does not have a pseudo-untary categorification"*
   " because its codegrees c_{i} are " * 
   cdstring * 
-  " but \$\\frac{c_1}{c_$(int)}\$ has minimal polynomial " * 
+  ", its \$\\mathrm{FPdim}\$ equals \$"*
+  qqb_id_rep(fpd) *
+  "\$, but \$\\frac{\\mathrm{FPdim()}}{c_$(int)}\$ has minimal polynomial \$" * 
   mps *
-  "and is therefore not an algebraic"*
+  "\$ and is therefore not an algebraic"*
   " integer which it needs to be according to the pseudo-unitary"*
   " version of the Drinfeld center criterion from 10.1007/s11005-022-01542-1, "*
   "Theorem 2.4."

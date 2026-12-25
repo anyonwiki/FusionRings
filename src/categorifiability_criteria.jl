@@ -604,15 +604,14 @@ end
 
 function dn_explanation(c::QQBarFieldElem,i::Int64,ind::Int64,)
   mps = minpolstring(c) 
-  n = degree(minimal_polynomial(c))
+  n   = degree(c)
 
   return "The fusion ring does not have a categorification because the $i'th formal codegree \$c_{$i}=\$"*
   qqb_id_rep(c) *
   " of the fusion rings has minimal polynomial " * 
-  mps * " \$= x^n +a_{1}x^{n-1}+\\ldots+a_{n-1}x+a_{n}\$ so  "* 
-  "a_{$ind}^{$n} does not divide a_{$n}^{$ind} and . The $i'th formal codegree is therefore not a d-number "
+  mps * " \$= x^n +a_{1}x^{n-1}+\\ldots+a_{n-1}x+a_{n}\$ and  "* 
+  "a_{$ind}^{$n} does not divide a_{$n}^{$ind}. The $i'th formal codegree is therefore not a d-number "
   "which needs to be the case according to 10.48550/arXiv.0810.3242, Theorem 1.2."
-
 end
 
 

@@ -628,7 +628,7 @@ function is_d_number_explanation(z::QQBarFieldElem)::Tuple{Bool,Union{Nothing,In
   R, _ = QQ[:x]
   polynomial = minpoly(R, z)
   n = degree(polynomial)
-  n <= 1 && return true
+  n <= 1 && return ( true, nothing, "" )
 
   a_n = constant_coefficient(polynomial)
 
@@ -636,7 +636,7 @@ function is_d_number_explanation(z::QQBarFieldElem)::Tuple{Bool,Union{Nothing,In
     a_i = coeff(polynomial, n - i)
     denominator(a_i^n // a_n^i) == 1 || return ( false, i, "a_{$n}^{$i} does not divide a_{$i}^{$n}" )
   end
-  return true
+  return ( true, nothing, "" )
 end
 
 # TODO: there's also a braided unitary d-number criterion from the same paper: 

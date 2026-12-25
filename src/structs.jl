@@ -134,14 +134,14 @@ function fusion_ring(
     check_unit(mt) || error("First basis element must act as unit object")
     check_inverse(mt) || error("Each simple object must have a unique inverse")
     check_associativity(mt) || error("Structure constants violate associativity")
-    if labels !== [] && !ismissing(labels) && !check_labels(mt, labels)
+    if !isempty(labels) && !ismissing(labels) && !check_labels(mt, labels)
       error("labels length ≠ rank")
     end
   end
 
   #@info (mt::Array{Int,3}, uuid, anyonwiki_code, names, tex_names, labels, characters, sub_fusion_rings, frobenius_perron_dimension, frobenius_perron_dimensions, formal_codegrees, has_categories_with_props,  categorifications, references, software, all_gradings, upper_central_series, realizations, automorphism_group)
 
-  (ismissing(labels) || labels == []) &&
+  (ismissing(labels) || isempty(labels)) &&
     (labels = String[bold_integer(i) for i in 1:size(mt, 1)])
 
   id = ismissing(uuid) ? string(UUIDs.uuid1()) : uuid

@@ -558,7 +558,11 @@ noncommutative rings because the package's general noncommutative formal-codegre
 path does not yet recover the irreducible-representation dimensions needed to
 separate `f_E` from `f_E * dim(E)`.
 """
-#changed: Apply Ostrik's d-number theorem to every supported commutative formal codegree; any failure obstructs categorification.
+
+function dn_criterion(fr::FusionRing; force_compute::Bool = false)::Bool
+  return first( dn_criterion_explanation( fr; force_compute = force_compute ) )
+end
+
 function dn_criterion_explanation(
   fr::FusionRing; force_compute::Bool = false
 )::(Bool, Union{Nothing,Tuple{QQBarFieldElem,Int64}}, String)

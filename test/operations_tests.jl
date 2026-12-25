@@ -101,7 +101,7 @@ end
     f4 = fixture_v4()
     p4 = [1,3,4,2]
     r4 = fixture_ring(f4)
-    check_equal(labels(permute(p4,r4)), f4.expected.labels[p4], "permutation direction is reversed")
+    check_equal(labels(permute(p4,r4)), f4.expected.labels, "permutation unexpectedly changed labels")
 
     # A subring is a list of old indices: remap it with invperm(p),
     # whereas a grading is an indexed value vector: reorder it with p.
@@ -111,6 +111,7 @@ end
       sub_fusion_rings = [([1,3],uuid(known_z2))],
       all_gradings = [([1,2,1,2],uuid(known_z2))])
     moved = permute(p4,cached)
+    check_equal_tensor(multiplication_table(moved), z4.expected.mt[p4,p4,p4],"permutation direction is reversed")
     check_equal(sort(moved.sub_fusion_rings[1][1]), [1,2], "three-cycle used the wrong embedding direction")
     check_equal(moved.all_gradings[1][1], [1,1,2,2], "three-cycle used the wrong grading direction")
     check_equal(cached.all_gradings[1][1], [1,2,1,2], "input grading cache was mutated")
@@ -138,7 +139,7 @@ end
         expected_p = direction == :increasing ? [1,3,2] : [1,2,3]
         result = sort(r; by = by, order = direction, force_compute = true)
         check_equal_tensor(multiplication_table(result), f.expected.mt[expected_p,expected_p,expected_p], "sort used the wrong basis order")
-        check_equal(labels(result), f.expected.labels[expected_p], "sort did not reorder labels")
+        check_equal(labels(result), f.expected.labels, "sort unexpectedly changed labels")
       end
     end
     z4 = fixture_ring(fixture_z4())

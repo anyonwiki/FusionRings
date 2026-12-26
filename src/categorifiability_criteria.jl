@@ -315,59 +315,80 @@ function pdc_criterion(
 )
 end
 
+
+#for codegrees [2,3]  as a example the witness would include  (
+  #  [(2, QQBar(2)/QQBar(3)),
+   #  (1, QQBar(3)/QQBar(2))],
+
+  #  [QQBar(2), QQBar(3)]
+#)
+# stored index identifies denom i
 function pdc_criterion_explanation(
-  ring::FusionRing;
-  force_compute::Bool = false,
+    ring::FusionRing;
+    force_compute::Bool = false,
 )::Tuple{
-  Bool,
-  Union{
-    Nothing,
-    Tuple{
-      Vector{Tuple{Int64,QQBarFieldElem}},
-      Vector{QQBarFieldElem}
-    }
-  },
-  String
-  }
-  if !is_commutative(ring)
+    Bool,
+    Union{
+        Nothing,
+        Tuple{
+            Vector{Tuple{Int64,QQBarFieldElem}},
+            Vector{QQBarFieldElem}
+        }
+    },
+    String
+}
+    if !is_commutative(ring)
+        return (
+            false,
+            nothing,
+            "The pivotal Drinfeld center criterion does not apply to noncommutative rings.",
+        )
+    end
+
+    c = formal_codegrees(ring; force_compute = force_compute)
+    r = rank(ring)
+
+    problems = Tuple{Int64,QQBarFieldElem}[]
+
+    for j in 1:r
+        localproblems = Tuple{Int64,QQBarFieldElem}[]
+
+        for i in 1:r
+            x = c[j] / c[i]
+
+            if !is_algebraic_integer(x)
+                push!(localproblems, (i, x))
+            end
+        end
+
+        # A valid numerator exists, so the criterion
+        # cannot establish an obstruction.
+        if isempty(localproblems)
+            return (
+                false,
+                nothing,
+                "The pivotal Drinfeld center criterion found no obstruction.",
+            )
+        end
+
+        # Prefer a witness with a minimal polynomial
+        # of the smallest degree.
+        _, k = findmin(
+            p -> degree(minimal_polynomial(p[2])),
+            localproblems
+        )
+
+        push!(problems, localproblems[k])
+    end
+
+    # Every numerator has at least one problematic ratio.
+    witness = (problems, c)
+
     return (
-      false,
-      nothing,
-      "The pivotal Drinfeld center criterion does not apply to noncommutative rings.",
+        true,
+        witness,
+        pdc_explanation(witness),
     )
-  end
-
-  c = formal_codegrees(ring; force_compute = force_compute)
-  r = rank(ring)
-
-  # We collect the simplest problematic fractions for each j 
-  # and store them in `problems`. If every j has a problematic fraction 
-  # the criterion worked and we return 
-  problems = Tuple{Int64,QQBarFieldElem}[]
-
-  for j in 1:r
-    localproblems = Tuple{Int64,QQBarFieldElem}[]
-    for i in 1:r 
-      x = c[j]//c[i]
-      is_algebraic_integer(x) || push!(localproblems,x)
-    end
-
-    # if c_j/c_i is an algebraic integer for all i there is no obstruction
-    if isempty(localproblems) 
-      return (
-        false,
-        nothing,
-        "The pivotal Drinfeld center criterion found no obstruction"
-      )
-    end
-
-    # Prefer numbers with  minimal_polynomial of small degree
-    _, k = findmin( p -> degree(p[2]), localproblems )
-    push!(problems,localproblems[k])
-  end
-
-  witness = ( probcases, c)
-  return ( true, witness, pdc_explanation(probcases) )
 end
 
 function pdc_explanation(witness::Tuple{Vector{Tuple{Int64,QQBarFieldElem}},Vector{QQBarFieldElem}})::String

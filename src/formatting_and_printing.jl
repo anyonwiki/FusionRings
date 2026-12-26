@@ -61,7 +61,7 @@ sup_digits_dict = Dict(
 global _naming_priority_order = [
   "quantum_group_like", "group_like", "physics", "miscellaneous"
 ]
-global _naming_allow_exceptions
+global _naming_allow_exceptions = true
 global _naming_exceptions = Dict([2, 1, 0, 2] => "Fibonacci", [3, 1, 0, 1] => "Ising")
 
 export set_naming_priority!

@@ -194,7 +194,7 @@ function HI_fusion_ring(
   labels = [string(i) for i in 1:n]
   append!(labels, ["ρ"*subscript_integer(i) for i in 1:n])
 
-  return fusion_ring(mt; names = names, tex_names = tex_names labels = labels)
+  return fusion_ring(mt; names = names, tex_names = tex_names, labels = labels)
 end
 
 # Helper function for HI_fusion_ring
@@ -227,7 +227,11 @@ function TY_fusion_ring(g::Group)::FusionRing
   return TY_fusion_ring(cayley_table(g); names = names, tex_names = tex_names)
 end
 
-function TY_fusion_ring(tab::AbstractMatrix{<:Integer}; names::Vector{String} = String[])
+function TY_fusion_ring(
+    tab::AbstractMatrix{<:Integer};
+    names::Vector{String} = String[],
+    tex_names::Vector{String} = String[]
+)::FusionRing
   _is_group_table(tab) || throw(
     ArgumentError(
       "TY_fusion_ring: tab must be a finite group multiplication table (identity=1, associative, latin square).",

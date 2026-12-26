@@ -642,7 +642,7 @@ function which_permutation(
       end
     end
     
-    isempty(allperms) ? return nothing
+    isempty(allperms) && return nothing
 
     return allperms
   end
